@@ -1,0 +1,583 @@
+---
+import ProductItem from '../components/ProductItem.astro';
+import Comment from '../components/Comment.astro';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop.co</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/modern-normalize/3.0.1/modern-normalize.min.css">
+</head>
+<body>
+  
+  <nav>
+    <section>
+      <div id="title">SHOP.CO</div>
+    </section>
+    <section id="page">
+      <ul>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">On site</a></li>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Brands</a></li>
+      </ul>
+    </section>
+    
+    <section class="search-bar">
+      <input type="search" placeholder="Search for product....">
+    </section>
+
+    <section id="icon">
+      <ul>
+        <li><a href="#"><img src="/img/shopping-cart.png" alt="Cart"></a></li>
+        <li><a href="#"><img src="/img/user.png" alt="User"></a></li>
+      </ul>
+    </section>
+  </nav>
+
+  <header>
+    <section class="header-content">
+      <section class="header-title">
+        <h1>FIND CLOTHES THAT MATCHS YOUR STYLE</h1>
+        <small>Browse through our diverse range of products</small>
+        <div>
+          <a class="header-title-btn" href="#">Shop Now</a>
+        </div>
+      </section>
+
+      <section class="header-stat">
+        <ul>
+          <li>
+            <strong>200+</strong>
+            <small>International Brands</small>
+          </li>
+          <li>
+            <strong>2,000+</strong>
+            <small>High-Quality Products</small>
+          </li>
+          <li>
+            <strong>30,000+</strong>
+            <small>Happy Customers</small>
+          </li>
+        </ul>
+      </section>
+    </section>
+    
+    <section class="header-img">
+      <img src="https://placehold.co/600x800" alt="Header Model">
+    </section>
+  </header>
+
+  <section class="brands">
+    <img src="https://placehold.co/150x50" alt="VERSACE">
+    <img src="https://placehold.co/150x50" alt="Zara">
+    <img src="https://placehold.co/150x50" alt="Gucci">
+    <img src="https://placehold.co/150x50" alt="Prada">
+    <img src="https://placehold.co/150x50" alt="Calvin Klein">
+  </section>
+
+  <section class="newArri section-padding">
+    <h2>New Arrivals</h2>
+    <section class="products">
+      <ProductItem productname="T-Shirt" star="⭐⭐⭐⭐⭐" price="$99.99" img="https://placehold.co/300x300" />
+      <ProductItem productname="Jeans" star="⭐⭐⭐⭐" price="$79.99" img="https://placehold.co/300x300" />
+      <ProductItem productname="Jacket" star="⭐⭐⭐⭐⭐" price="$149.99" img="https://placehold.co/300x300" />
+      <ProductItem productname="Sneakers" star="⭐⭐⭐" price="$49.99" img="https://placehold.co/300x300" />
+    </section>
+  </section>
+
+  <section class="browse">
+    <div class="browse-container">
+      <h2>Browse by dress style</h2>
+      
+      <section class="your-style">
+        <div class="card span-1">
+          <strong>Casual</strong>
+          <img src="https://placehold.co/400x400" alt="Casual">
+        </div>
+        <div class="card span-2">
+          <strong>Formal</strong>
+          <img src="https://placehold.co/800x400" alt="Formal">
+        </div>
+        
+        <div class="card span-2">
+          <strong>Party</strong>
+          <img src="https://placehold.co/800x400" alt="Party">
+        </div>
+        <div class="card span-1">
+          <strong>Gym</strong>
+          <img src="https://placehold.co/400x400" alt="Gym">
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="customer-reviews section-padding">
+    <h2>Our Happy Customers</h2>
+    <section class="comments">
+      <Comment star="⭐⭐⭐⭐⭐" comment="Great quality and fast shipping!" name="John Doe" />
+      <Comment star="⭐⭐⭐⭐" comment="Love the variety of products available." name="Jane Smith" />
+      <Comment star="⭐⭐⭐⭐⭐" comment="Excellent customer service!" name="Bob Johnson" />
+    </section>
+  </section>
+
+  <section class="newsletter-wrapper">
+    <div class="newsletter">
+      <p>Stay up to date about our latest offers</p>
+      <form>
+        <input type="email" placeholder="Enter your email address" required>
+        <button type="submit">Subscribe to Newsletter</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <section class="footer-content">
+      <div class="footer-about">
+        <strong>Shop.co</strong>
+        <p>We have clothes that suits your style and which you're proud to wear. From women to men.</p>
+      </div>
+      <div class="footer-column">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">Women</a></li>
+          <li><a href="#">Men</a></li>
+          <li><a href="#">Kids</a></li>
+          <li><a href="#">Accessories</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Cookies</a></li>
+          <li><a href="#">License</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </footer>
+
+</body>
+</html>
+
+<style is:global>
+  /* --- 1. RESET & GLOBAL --- */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif; /* ฟอนต์มาตรฐานให้อ่านง่าย */
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #000000;
+    overflow-x: hidden; /* ป้องกันเว็บเลื่อนซ้ายขวาเวลาเนื้อหาล้น */
+  }
+
+  /* คลาสช่วยเรื่อง Padding (ใช้ซ้ำได้) */
+  .section-padding {
+    padding: 5rem 7rem;
+  }
+
+  /* --- 2. NAVBAR --- */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 7rem;
+    background-color: #fff;
+    border-bottom: 1px solid #eaeaea;
+    gap: 2rem;
+  }
+  #title {
+    font-size: 2rem;
+    font-weight: 900;
+  }
+  #page ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+  }
+  #page ul li a {
+    text-decoration: none;
+    color: #000;
+    font-weight: 500;
+  }
+  .search-bar {
+    flex-grow: 1;
+    max-width: 500px; /* ไม่ให้ช่องค้นหายาวเกินไป */
+  }
+  nav input[type="search"] {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 999px;
+    background-color: #f0f0f0;
+    width: 100%;
+  }
+  #icon ul {
+    display: flex;
+    list-style: none;
+    gap: 1rem;
+  }
+  #icon img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+
+  /* --- 3. HEADER (HERO SECTION) --- */
+  header {
+    display: flex;
+    align-items: center;
+    background-color: #f2f0f1;
+    padding: 0 7rem; /* ซ้ายขวา 7rem บนล่างให้ Content ดันเอา */
+    gap: 3rem;
+  }
+  .header-content {
+    flex: 1; /* กินพื้นที่ฝั่งซ้าย */
+    padding: 5rem 0;
+  }
+  .header-title h1 {
+    font-size: 4rem;
+    line-height: 1;
+    font-weight: 900;
+    margin-bottom: 1rem;
+  }
+  .header-title small {
+    display: block;
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 2rem;
+  }
+  .header-title-btn {
+    display: inline-block;
+    padding: 1rem 3.5rem;
+    background-color: #000;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 999px;
+    font-weight: 500;
+    transition: background-color 0.3s;
+  }
+  .header-title-btn:hover {
+    background-color: #333;
+  }
+  
+  /* จัดแถวสถิติ */
+  .header-stat ul {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3rem;
+    list-style: none;
+  }
+  .header-stat li {
+    padding-right: 2rem;
+    border-right: 1px solid #ccc;
+  }
+  .header-stat li:last-child {
+    border-right: none; /* ตัวสุดท้ายไม่ต้องมีเส้นคั่น */
+  }
+  .header-stat strong {
+    display: block;
+    font-size: 2.5rem;
+  }
+  .header-stat small {
+    color: #666;
+  }
+
+  /* รูปภาพ Header */
+  .header-img {
+    flex: 1; /* กินพื้นที่ฝั่งขวา */
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* ให้รูปติดขอบล่าง */
+  }
+  .header-img img {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  /* --- 4. BRANDS LOGO --- */
+  .brands {
+    display: flex;
+    justify-content: space-between; /* กระจายรูปให้ห่างเท่าๆ กัน */
+    align-items: center;
+    flex-wrap: wrap; /* ถ้าจอเล็กให้ปัดตกได้ */
+    padding: 2.5rem 7rem;
+    background-color: #000;
+    gap: 2rem;
+  }
+  .brands img {
+    height: 35px; /* ล็อกความสูง โลโก้จะได้ดูเท่ากัน */
+    width: auto;
+    object-fit: contain;
+    filter: brightness(0) invert(1); /* 🌟 ท่าไม้ตาย: เปลี่ยนโลโก้ดำเป็นสีขาว! */
+  }
+
+  /* --- 5. PRODUCTS & COMMENTS --- */
+  .newArri h2, .customer-reviews h2 {
+    font-size: 3rem;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 3rem;
+    font-weight: 900;
+  }
+  .customer-reviews h2 {
+    text-align: left; /* รีวิวให้ชิดซ้าย */
+  }
+  
+  /* 🌟 จัด Grid ให้ย่อขยายอัตโนมัติ */
+  .products, .comments {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 1.5em;
+  }
+
+  /* --- 6. BROWSE BY DRESS STYLE --- */
+  .browse {
+    padding: 0 7rem;
+    margin-bottom: 5rem;
+  }
+  .browse-container {
+    background-color: #f0f0f0;
+    border-radius: 2.5rem;
+    padding: 4rem;
+  }
+  .browse h2 {
+    font-size: 3rem;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 3rem;
+    font-weight: 900;
+  }
+  .your-style {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 🌟 แบ่ง 3 คอลัมน์ */
+    gap: 1.5rem; 
+  }
+  .card {
+    background-color: #fff; 
+    border-radius: 1.5rem;  
+    position: relative;     
+    overflow: hidden; 
+    aspect-ratio: 4 / 3;
+  }
+  .span-1 { grid-column: span 1; }
+  .span-2 { grid-column: span 2; }
+  
+  .card strong {
+    position: absolute;
+    top: 25px;
+    left: 30px;
+    font-size: 2rem;
+    z-index: 2; 
+  }
+  /* 🌟 ดันรูปชิดขวา โชว์พื้นขาวฝั่งซ้าย */
+  .card img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60%; 
+    height: 100%;
+    object-fit: cover; 
+    object-position: top right; 
+  }
+
+  /* --- 7. NEWSLETTER --- */
+  .newsletter-wrapper {
+    padding: 0 7rem;
+    /* 🌟 เทคนิคดึงกล่องดำให้ลอยคร่อม Footer */
+    position: relative;
+    top: 80px; 
+    z-index: 10;
+  }
+  .newsletter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #000;
+    border-radius: 1.5rem;
+    padding: 2.5rem 4rem;
+    gap: 2rem;
+  }
+  .newsletter p {
+    color: #fff;
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1.1;
+    text-transform: uppercase;
+    flex: 1; /* ให้ข้อความกินพื้นที่ซ้าย */
+  }
+  .newsletter form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 1; /* ให้ฟอร์มกินพื้นที่ขวา */
+    max-width: 400px;
+  }
+  .newsletter input {
+    padding: 1rem 1.5rem;
+    border-radius: 999px;
+    border: none;
+    font-size: 1rem;
+  }
+  .newsletter button {
+    padding: 1rem 1.5rem;
+    border-radius: 999px;
+    border: none;
+    background-color: #fff;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+
+  /* --- 8. FOOTER --- */
+  footer {
+    background-color: #f0f0f0;
+    padding: 10rem 7rem 4rem; /* 🌟 Padding บน 10rem เพื่อเว้นที่ให้กล่องดำคร่อม */
+  }
+  .footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid #dcdcdc;
+  }
+  .footer-about strong {
+    display: block;
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+  }
+  .footer-about p {
+    color: #666;
+    line-height: 1.6;
+    font-size: 0.9rem;
+    max-width: 300px;
+  }
+  .footer-column h4 {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+  }
+  .footer-column ul {
+    list-style: none;
+  }
+  .footer-column ul li {
+    margin-bottom: 1rem;
+  }
+  .footer-column ul li a {
+    text-decoration: none;
+    color: #666;
+    font-size: 0.9rem;
+    transition: 0.3s;
+  }
+  .footer-column ul li a:hover {
+    color: #000;
+    font-weight: bold;
+  }
+
+  /* =========================================
+    📱 RESPONSIVE (MEDIA QUERIES)
+     ========================================= */
+
+  /* --- Tablet (1024px) --- */
+  @media (max-width: 1024px) {
+    .section-padding, nav, header, .brands, .browse, .newsletter-wrapper, footer {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+    .search-bar{
+      display: none;
+    }
+    header {
+      flex-direction: column;
+      text-align: center;
+      padding-top: 3rem;
+    }
+    .header-stat ul {
+      justify-content: center;
+    }
+    .your-style {
+      grid-template-columns: 1fr; /* Bento Box เรียงแถวเดี่ยว */
+    }
+    .span-1, .span-2 {
+      grid-column: span 1;
+    }
+    .card img {
+      width: 50%; /* ให้รูปเล็กลงหน่อยตอนจอ Tablet */
+    }
+    .footer-content {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .footer-about {
+      grid-column: span 3;
+      text-align: center;
+    }
+    .footer-about p {
+      margin: 0 auto;
+    }
+  }
+
+  /* --- Mobile (768px) --- */
+  @media (max-width: 768px) {
+    #page, .search-bar {
+      display: none; /* ซ่อนเมนูกับช่องค้นหา */
+    }
+    .header-title h1 {
+      font-size: 2.5rem;
+    }
+    .header-stat ul {
+      flex-direction: column; /* สถิติเรียงตั้ง */
+      gap: 1rem;
+    }
+    .header-stat li {
+      border-right: none;
+      border-bottom: 1px solid #ccc;
+      padding-right: 0;
+      padding-bottom: 1rem;
+    }
+    .brands img {
+      height: 25px; /* โลโก้เล็กลง */
+    }
+    .newsletter {
+      flex-direction: column;
+      text-align: center;
+    }
+    .newsletter form {
+      width: 100%;
+    }
+    .footer-content {
+      grid-template-columns: 1fr 1fr; /* Footer เหลือ 2 คอลัมน์ */
+    }
+    .footer-about {
+      grid-column: span 2;
+    }
+  }
+</style>

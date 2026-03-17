@@ -1,0 +1,29 @@
+---
+const { star, comment, name } = Astro.props;
+---
+
+<div>
+  <p>{star}</p>
+  <p><strong>{name}</strong></p>
+  <p><span>"{comment}"</span></p>
+  
+</div>
+
+<style>
+  div {
+    padding: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    background-color: #f9f9f9;
+  }
+
+  p {
+    margin: 0.5rem 0;
+  }
+
+  span {
+    font-style: italic;
+    color: #555;
+  }
+</style>
