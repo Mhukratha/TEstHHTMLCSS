@@ -1,0 +1,536 @@
+---
+import "../styles/global.css";
+import ProductItem from "../components/productItem.astro";
+const arrivals = [
+	{
+		name: "T-shirt with Tape Details",
+		img: "https://placehold.co/300x300/F0EEED/000000?text=Tape+T-Shirt",
+		rating: 4.5,
+		price: 120,
+	},
+	{
+		name: "Skinny Fit Jeans",
+		img: "https://placehold.co/300x300/F0EEED/000000?text=Skinny+Jeans",
+		rating: 3.5,
+		price: 240,
+		oldPrice: 260,
+		discount: 20,
+	},
+	{
+		name: "Checkered Shirt",
+		img: "https://placehold.co/300x300/F0EEED/000000?text=Shirt",
+		rating: 4.5,
+		price: 180,
+	},
+	{
+		name: "Sleeve Striped T-shirt",
+		img: "https://placehold.co/300x300/F0EEED/000000?text=Sleeve+T-Shirt",
+		rating: 4.5,
+		price: 130,
+		oldPrice: 160,
+		discount: 30,
+	},
+];
+
+const topSelling = [
+	{
+		name: "Vertical Striped Shirt",
+		img: "https://placehold.co/300x300/F0EEED/000000?text=Striped+Shirt",
+		rating: 5.0,
+		price: 212,
+		oldPrice: 232,
+		discount: 20,
+	},
+	{
+		name: "Courage Graphic T-shirt",
+		img: "https://placehold.co/300x300/F0EEED/000000?text=Graphic+T-shirt",
+		rating: 4.0,
+		price: 145,
+	},
+	{
+		name: "Loose Fit Bermuda Shorts",
+		img: "https://placehold.co/300x300/F0EEED/000000?text=Bermuda+Shorts",
+		rating: 3.0,
+		price: 80,
+	},
+	{
+		name: "Faded Skinny Jeans",
+		img: "https://placehold.co/300x300/F0EEED/000000?text=Faded+Jeans",
+		rating: 4.5,
+		price: 210,
+	},
+];
+const reviews = [
+	{
+		name: "Sarah M.",
+		text: "\"I'm blown away by the quality and style of the clothes I received from Shop.co. From casual wear to elegant dresses, every piece I've bought has exceeded my expectations.\"",
+	},
+	{
+		name: "Alex K.",
+		text: '"Finding clothes that align with my personal style used to be a challenge until I discovered Shop.co. The range of options they offer is truly remarkable, catering to a variety of tastes and occasions."',
+	},
+	{
+		name: "James L.",
+		text: "\"As someone who's always on the lookout for unique fashion pieces, I'm thrilled to have stumbled upon Shop.co. The selection of clothes is not only diverse but also on-point with the latest trends.\"",
+	},
+];
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>shop.co</title>
+	</head>
+
+	<body>
+		<div
+			class="bg-black text-white text-center py-2 px-4 text-xs sm:text-sm relative"
+		>
+			<p>
+				Sign up and get 20% off to your first order. <a
+					href="#"
+					class="font-bold underline">Sign Up Now</a
+				>
+			</p>
+			<button
+				class="absolute right-0 md:right-40 top-1/2 -translate-y-1/2 text-white/90 hover:text-white"
+				><svg
+					xmlns="http://www.w3.org/2000/svg"
+					width="20"
+					height="20"
+					viewBox="0 0 20 20"
+					><path
+						fill="currentColor"
+						d="M10 8.586L2.929 1.515L1.515 2.929L8.586 10l-7.071 7.071l1.414 1.414L10 11.414l7.071 7.071l1.414-1.414L11.414 10l7.071-7.071l-1.414-1.414z"
+					></path></svg
+				></button
+			>
+		</div>
+
+		<header
+			class="container flex items-center justify-between py-6 border-b border-gray-100"
+		>
+			<a href="#" class="text-3xl font-extrabold tracking-tighter">SHOP.CO</a>
+
+			<nav class="hidden md:flex items-center gap-6 text-base text-gray-800">
+				<a href="#" class="flex items-center gap-1 hover:text-black"
+					>Shop <span class="text-xs">▼</span></a
+				>
+				<a href="#" class="hover:text-black">On Sale</a>
+				<a href="#" class="hover:text-black">New Arrivals</a>
+				<a href="#" class="hover:text-black">Brands</a>
+			</nav>
+
+			<div
+				class="hidden sm:flex items-center w-1/3 bg-gray-100 rounded-full px-4 py-2 border border-gray-100 gap-3"
+			>
+				<span class="text-gray-400"
+					><svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="24"
+						height="24"
+						viewBox="0 0 24 24"
+						><path
+							fill="currentColor"
+							d="m19.6 21l-6.3-6.3q-.75.6-1.725.95T9.5 16q-2.725 0-4.612-1.888T3 9.5t1.888-4.612T9.5 3t4.613 1.888T16 9.5q0 1.1-.35 2.075T14.7 13.3l6.3 6.3zM9.5 14q1.875 0 3.188-1.312T14 9.5t-1.312-3.187T9.5 5T6.313 6.313T5 9.5t1.313 3.188T9.5 14"
+						></path></svg
+					></span
+				>
+				<input
+					type="search"
+					placeholder="Search for products..."
+					class="bg-transparent flex-1 outline-none text-sm"
+				/>
+			</div>
+
+			<div class="flex items-center gap-4 text-xl">
+				<button class="text-gray-700 hover:text-black"
+					><svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="24"
+						height="24"
+						viewBox="0 0 24 24"
+						><path
+							fill="currentColor"
+							d="M21 6H7.05L5.94 2.68A1 1 0 0 0 4.99 2h-3v2h2.28l3.54 10.63A2 2 0 0 0 9.71 16h7.59a2 2 0 0 0 1.87-1.3l2.76-7.35c.11-.31.07-.65-.11-.92A1 1 0 0 0 21 6m-3.69 8H9.72l-2-6h11.84zM10 18a2 2 0 1 0 0 4a2 2 0 1 0 0-4m7 0a2 2 0 1 0 0 4a2 2 0 1 0 0-4"
+						></path></svg
+					></button
+				>
+				<button class="text-gray-700 hover:text-black"
+					><svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="24"
+						height="24"
+						viewBox="0 0 24 24"
+						><path
+							fill="currentColor"
+							d="M12 4a4 4 0 0 1 4 4a4 4 0 0 1-4 4a4 4 0 0 1-4-4a4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4"
+						></path></svg
+					></button
+				>
+			</div>
+		</header>
+
+		<section
+			class="container relative py-12 md:py-20 min-h-fit md:min-h-180 flex flex-col md:flex-row items-center"
+		>
+			<div
+				class="w-full md:w-1/2 space-y-6 z-10 pr-0 md:pr-16 text-center md:text-left mb-12 md:mb-0"
+			>
+				<h1
+					class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tighter leading-tight"
+				>
+					FIND CLOTHES<br />THAT MATCHES<br />YOUR STYLE
+				</h1>
+				<p
+					class="text-base text-gray-600 max-w-xl mx-auto md:mx-0 leading-relaxed"
+				>
+					Browse through our diverse range of meticulously crafted garments,
+					designed to bring out your individuality and cater to your sense of
+					style.
+				</p>
+				<a
+					href="#"
+					class="inline-block bg-black text-white px-12 py-4 rounded-full font-medium text-base hover:bg-gray-800 transition duration-300"
+				>
+					Shop Now
+				</a>
+				<div
+					class="grid grid-cols-2 sm:grid-cols-3 gap-y-4 gap-x-2 md:gap-x-8 pt-6"
+				>
+					<div class="flex flex-col">
+						<h2
+							class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-black"
+						>
+							200+
+						</h2>
+						<p
+							class="text-[clamp(0.7rem,1.5vw,0.875rem)] text-gray-500 whitespace-nowrap"
+						>
+							International Brands
+						</p>
+					</div>
+
+					<div
+						class="flex flex-col border-l md:border-l-2 border-gray-200 pl-3 md:pl-2"
+					>
+						<h2
+							class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-black"
+						>
+							2,000+
+						</h2>
+						<p
+							class="text-[clamp(0.7rem,1.5vw,0.875rem)] text-gray-500 whitespace-nowrap"
+						>
+							High-Quality Products
+						</p>
+					</div>
+
+					<div
+						class="flex flex-col border-l-0 border-gray-200 col-span-2 sm:col-span-1 pl-0 sm:pl-8 pt-1 sm:pt-0 items-center sm:items-start"
+					>
+						<h2
+							class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-black"
+						>
+							30,000+
+						</h2>
+						<p
+							class="text-[clamp(0.7rem,1.5vw,0.875rem)] text-gray-500 whitespace-nowrap"
+						>
+							Happy Customers
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<div
+				class="w-full md:w-1/2 md:absolute top-0 right-0 h-full flex items-center justify-end"
+			>
+				<img
+					src="https://placehold.co/600x600/F2F0F1/000000?text=Couple+In+Denim"
+					alt="Couple in denim jackets"
+					class="w-full md:w-auto md:h-full object-contain object-right"
+				/>
+			</div>
+		</section>
+
+		<section class="bg-black text-white py-10 px-4 mt-auto">
+			<div
+				class="flex flex-wrap justify-center space-x-20 gap-y-10 px-4 text-xl md:text-4xl lg:text-6xl font-bold"
+			>
+				<span class="w-1/3 mx-auto md:w-auto text-center">VERSACE</span>
+				<span class="w-1/3 mx-auto md:w-auto text-center">ZARA</span>
+				<span class="w-1/3 mx-auto md:w-auto text-center">GUCCI</span>
+				<span class="w-1/2 mx-auto md:w-auto text-center">PRADA</span>
+				<span class="w-1/2 mx-auto md:w-auto text-center">Calvin Klein</span>
+			</div>
+		</section>
+	</body>
+
+	<section class="container py-16 border-b border-gray-100">
+		<h2 class="text-4xl md:text-5xl font-extrabold text-center mb-10 uppercase">
+			new arrivals
+		</h2>
+		<div class="grid">
+			<div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 px-4 md:px-0">
+				{
+					arrivals.map((item) => (
+						<ProductItem
+							name={item.name}
+							img={item.img}
+							rating={item.rating}
+							price={item.price}
+							oldPrice={item.oldPrice}
+							discount={item.discount}
+						/>
+					))
+				}
+			</div>
+
+			<div class="flex justify-center mt-12">
+				<button
+					class="px-14 py-4 border border-gray-200 rounded-full font-medium hover:bg-black hover:text-white transition duration-300 cursor-pointer"
+				>
+					View All
+				</button>
+			</div>
+		</div>
+	</section>
+
+	<div class="container px-4">
+		<hr class="border-gray-100" />
+	</div>
+
+	<section class="container py-16">
+		<h2
+			class="text-4xl md:text-5xl font-extrabold text-center mb-10 md:mb-14 uppercase"
+		>
+			top selling
+		</h2>
+
+		<div class="grid grid-cols-2 md:grid-cols-4 md: gap-8 md:px-0">
+			{
+				topSelling.map((item) => (
+					<ProductItem
+						name={item.name}
+						img={item.img}
+						rating={item.rating}
+						price={item.price}
+						oldPrice={item.oldPrice}
+						discount={item.discount}
+					/>
+				))
+			}
+		</div>
+
+		<div class="flex justify-center mt-12">
+			<button
+				class="px-14 py-4 border border-gray-200 rounded-full font-medium hover:bg-black hover:text-white transition duration-300 cursor-pointer"
+			>
+				View All
+			</button>
+		</div>
+	</section>
+
+	<section class="px-4 md:px-0 mb-20">
+  <div class="bg-[#F0F0F0] rounded-[40px] py-10 md:py-20 px-6 md:px-16 container mx-auto">
+    
+    <h2 class="text-3xl md:text-5xl font-extrabold text-center mb-10 md:mb-16 uppercase leading-tight">
+      browse by dress style
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      
+      <div class="relative bg-white rounded-[20px] h-[190px] md:h-[289px] overflow-hidden group cursor-pointer md:col-span-1">
+        <h3 class="absolute top-6 left-6 text-2xl md:text-4xl font-bold z-10">Casual</h3>
+        <img 
+          src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&q=80" 
+          class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" 
+          alt="Casual"
+        />
+      </div>
+
+      <div class="relative bg-white rounded-[20px] h-[190px] md:h-[289px] overflow-hidden group cursor-pointer md:col-span-2">
+        <h3 class="absolute top-6 left-6 text-2xl md:text-4xl font-bold z-10">Formal</h3>
+        <img 
+          src="https://images.unsplash.com/photo-1594932224010-75f10673479b?auto=format&fit=crop&q=80" 
+          class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" 
+          alt="Formal"
+        />
+      </div>
+
+      <div class="relative bg-white rounded-[20px] h-[190px] md:h-[289px] overflow-hidden group cursor-pointer md:col-span-2">
+        <h3 class="absolute top-6 left-6 text-2xl md:text-4xl font-bold z-10">Party</h3>
+        <img 
+          src="https://images.unsplash.com/photo-1562572230-c290402d3ad3?auto=format&fit=crop&q=80" 
+          class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" 
+          alt="Party"
+        />
+      </div>
+
+      <div class="relative bg-white rounded-[20px] h-[190px] md:h-[289px] overflow-hidden group cursor-pointer md:col-span-1">
+        <h3 class="absolute top-6 left-6 text-2xl md:text-4xl font-bold z-10">Gym</h3>
+        <img 
+          src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80" 
+          class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" 
+          alt="Gym"
+        />
+      </div>
+
+    </div>
+  </div>
+</section>
+	<section class="container py-20 px-4 md:px-0">
+		<div class="flex justify-between items-end mb-10">
+			<h2 class="text-4xl md:text-5xl font-extrabold uppercase">
+				Our Happy Customers
+			</h2>
+			<div class="flex gap-4">
+				<button class="text-2xl">←</button>
+				<button class="text-2xl text-black">→</button>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+			{
+				reviews.map((review) => (
+					<div class="border border-gray-100 rounded-[20px] p-7 flex flex-col gap-3">
+						<div class="text-yellow-400 text-xl">★★★★★</div>
+						<div class="flex items-center gap-2">
+							<span class="font-bold text-xl">{review.name}</span>
+							<span class="bg-green-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px]">
+								✓
+							</span>
+						</div>
+						<p class="text-gray-500 leading-relaxed">{review.text}</p>
+					</div>
+				))
+			}
+		</div>
+	</section>
+
+	<footer class="relative mt-40 bg-[#F0F0F0] pt-40 pb-10">
+		<div
+			class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-7xl px-4"
+		>
+			<div
+				class="bg-black rounded-[20px] py-10 px-8 md:px-16 flex flex-col md:flex-row justify-between items-center gap-8"
+			>
+				<h2
+					class="text-white text-3xl md:text-4xl font-extrabold md:w-1/2 leading-tight uppercase"
+				>
+					Stay upto date about<br />our latest offers
+				</h2>
+				<div class="flex flex-col gap-3 w-full md:w-87">
+					<div class="relative">
+						<span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+							>✉</span
+						>
+						<input
+							type="email"
+							placeholder="Enter your email address"
+							class="w-full bg-white rounded-full py-3 pl-12 pr-4 outline-none"
+						/>
+					</div>
+					<button
+						class="w-full bg-white text-black font-medium py-3 rounded-full hover:bg-gray-100 transition"
+					>
+						Subscribe to Newsletter
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<div
+			class="container px-4 md:px-0 grid grid-cols-2 md:grid-cols-5 gap-10 md:gap-5 border-b border-gray-200 pb-12"
+		>
+			<div class="col-span-2 md:col-span-1 space-y-6">
+				<h2 class="text-3xl font-extrabold">SHOP.CO</h2>
+				<p class="text-gray-500 text-sm">
+					We have clothes that suits your style and which you’re proud to wear.
+					From women to men.
+				</p>
+				<div class="flex gap-3">
+					<div
+						class="w-8 h-8 bg-white rounded-full border border-gray-200 flex items-center justify-center cursor-pointer hover:bg-black hover:text-white transition"
+					>
+						t
+					</div>
+					<div
+						class="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center cursor-pointer"
+					>
+						f
+					</div>
+					<div
+						class="w-8 h-8 bg-white rounded-full border border-gray-200 flex items-center justify-center cursor-pointer"
+					>
+						i
+					</div>
+					<div
+						class="w-8 h-8 bg-white rounded-full border border-gray-200 flex items-center justify-center cursor-pointer"
+					>
+						g
+					</div>
+				</div>
+			</div>
+
+			<div class="space-y-4">
+				<h4 class="font-bold uppercase tracking-widest text-sm">Company</h4>
+				<ul class="text-gray-500 space-y-2 text-sm">
+					<li><a href="#" class="hover:text-black">About</a></li>
+					<li><a href="#" class="hover:text-black">Features</a></li>
+					<li><a href="#" class="hover:text-black">Works</a></li>
+					<li><a href="#" class="hover:text-black">Career</a></li>
+				</ul>
+			</div>
+			<div class="space-y-4">
+				<h4 class="font-bold uppercase tracking-widest text-sm">Help</h4>
+				<ul class="text-gray-500 space-y-2 text-sm">
+					<li><a href="#" class="hover:text-black">Customer Support</a></li>
+					<li><a href="#" class="hover:text-black">Delivery Details</a></li>
+					<li><a href="#" class="hover:text-black">Terms & Conditions</a></li>
+					<li><a href="#" class="hover:text-black">Privacy Policy</a></li>
+				</ul>
+			</div>
+			<div class="space-y-4">
+				<h4 class="font-bold uppercase tracking-widest text-sm">FAQ</h4>
+				<ul class="text-gray-500 space-y-2 text-sm">
+					<li><a href="#" class="hover:text-black">Account</a></li>
+					<li><a href="#" class="hover:text-black">Manage Deliveries</a></li>
+					<li><a href="#" class="hover:text-black">Orders</a></li>
+					<li><a href="#" class="hover:text-black">Payments</a></li>
+				</ul>
+			</div>
+			<div class="space-y-4">
+				<h4 class="font-bold uppercase tracking-widest text-sm">Resources</h4>
+				<ul class="text-gray-500 space-y-2 text-sm">
+					<li><a href="#" class="hover:text-black">Free eBooks</a></li>
+					<li>
+						<a href="#" class="hover:text-black">Development Tutorial</a>
+					</li>
+					<li><a href="#" class="hover:text-black">How to - Blog</a></li>
+					<li><a href="#" class="hover:text-black">Youtube Playlist</a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div
+			class="container px-4 md:px-0 py-6 flex flex-col md:flex-row justify-between items-center gap-4"
+		>
+			<p class="text-gray-400 text-sm">
+				Shop.co © 2000-2023, All Rights Reserved
+			</p>
+			<div class="flex gap-3 grayscale opacity-70">
+				<img src="https://placehold.co/50x30?text=Visa" alt="Visa" />
+				<img src="https://placehold.co/50x30?text=Master" alt="MasterCard" />
+				<img src="https://placehold.co/50x30?text=Paypal" alt="PayPal" />
+				<img src="https://placehold.co/50x30?text=Apple" alt="ApplePay" />
+				<img src="https://placehold.co/50x30?text=Google" alt="GooglePay" />
+			</div>
+		</div>
+	</footer>
+</html>

@@ -1,0 +1,21 @@
+---
+const {img, name ,rating, pricem, oldprice, discount } = Astro.props;
+---
+<div class="bg-white shadow-md rounded-md p-4 md:p-6">
+  <div class="flex flex-col gap-2 md:gap-4">
+    <img src={img} alt={name} class="w-full h-auto object-cover rounded-md" />
+    <h3 class="font-bold">{name}</h3>
+    <p class="text-sm text-gray-500">{rating}</p>
+    <div class="flex items-center gap-2">
+      <p class="text-lg font-bold">${pricem}</p>
+      {oldprice && (
+        <p class="text-base line-through decoration-2">
+          ${oldprice}
+        </p>
+      )}
+      {discount && (
+        <p class="text-sm text-gray-500">
+          {discount}%
+        </p>
+      )}
+    </div>
